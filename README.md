@@ -2,7 +2,7 @@
 
 **无所不能。从不出错。** 从一道数学题，到重写整个互联网。Nopus 给你始终如一的答案。
 
-[在线体验](https://nopus.lulema-cloud-server.workers.dev/) · [性能评测](https://nopus.lulema-cloud-server.workers.dev/#bench) · [获取演示 Key 和接入文档](https://nopus.lulema-cloud-server.workers.dev/#api) · [自动检查](https://github.com/caolvchong218/refuse-ai/actions)
+[在线体验](https://nopus.lulema-cloud-server.workers.dev/) · [性能评测](https://nopus.lulema-cloud-server.workers.dev/#bench) · [获取演示 Key 和接入文档](https://nopus.lulema-cloud-server.workers.dev/#api) · [自动检查](https://github.com/caolvchong218/nopus/actions)
 
 Nopus（No + Opus）是一个基于 Cloudflare Workers 的开源模拟 API。
 
@@ -53,8 +53,8 @@ for chunk in client.chat.completions.create(
 需要 Node.js 22.18+（推荐 24）、npm 和 Cloudflare 账号。可以直接运行 npm test，无需安装依赖。
 
 ```bash
-git clone https://github.com/caolvchong218/refuse-ai.git
-cd refuse-ai
+git clone https://github.com/caolvchong218/nopus.git
+cd nopus
 npm test
 npm ci
 npx cf auth login

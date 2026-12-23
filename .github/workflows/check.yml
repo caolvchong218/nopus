@@ -16,5 +16,5 @@ jobs:
         with:
           persist-credentials: false
       - run: node --test
-      - if: github.repository == 'caolvchong218/refuse-ai'
+      - if: github.repository == 'caolvchong218/nopus'
         run: node scripts/smoke.js
