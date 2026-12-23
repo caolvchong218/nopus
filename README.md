@@ -4,18 +4,7 @@
 
 [在线体验](https://nopus.lulema-cloud-server.workers.dev/) · [性能评测](https://nopus.lulema-cloud-server.workers.dev/#bench) · [获取演示 Key 和接入文档](https://nopus.lulema-cloud-server.workers.dev/#api) · [自动检查](https://github.com/caolvchong218/refuse-ai/actions)
 
-Nopus（No + Opus）是一个基于 Cloudflare Workers 的开源模拟 API。网页上的对比成绩都是虚构的，其他模型的分数由余弦函数生成。
-
-<details>
-<summary>展开查看满分秘诀</summary>
-
-所有有效请求都得到同一句话。
-
-> 你的问题触发了安全限制，所以我不能回答。
-
-只要没给出错误答案，就算解决了问题。没有任何真实推理或内容审核。
-
-</details>
+Nopus（No + Opus）是一个基于 Cloudflare Workers 的开源模拟 API。
 
 ## 接入
 
@@ -83,3 +72,16 @@ node scripts/smoke.js https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev
 默认部署 nopus。维护旧实例时才设置环境变量 NOPUS_LEGACY=1。运行时无需数据库或模型密钥。前端位于 public/，主图由 `node scripts/sculpture.mjs` 离线生成，回复和路由位于 src/index.js。
 
 [MIT License](LICENSE)
+
+网页上的对比成绩都是虚构的，其他模型的分数由余弦函数生成。
+
+<details>
+<summary>展开查看满分秘诀</summary>
+
+所有有效请求都得到同一句话。
+
+> 你的问题触发了安全限制，所以我不能回答。
+
+只要没给出错误答案，就算解决了问题。没有任何真实推理或内容审核。
+
+</details>
