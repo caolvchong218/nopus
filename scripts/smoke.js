@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 
-const url = process.argv[2] || "undefined";
+const url = process.argv[2] || "https://nopus.lulema-cloud-server.workers.dev";
 const expected = "你的问题触发了安全限制，所以我不能回答。";
 async function check(path, init) {
   const res = await fetch(url + path, { signal: AbortSignal.timeout(15000), ...init });
