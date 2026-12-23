@@ -2,7 +2,7 @@ import { bindings, defineConfig } from "cf/config";
 
 export default defineConfig({
   worker: {
-    name: "refuse-ai",
+    name: process.env.NOPUS_LEGACY === "1" ? "refuse-ai" : "nopus",
     compatibilityDate: "2026-09-01",
     entrypoint: "./src/index.js",
     workersDev: true,

@@ -2,29 +2,71 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RefuseAI · 拒答智能</title>
-<meta name="description" content="一个只会拒答的开源模拟 API，支持 OpenAI Chat Completions 和流式输出。">
+<title>Nopus — 无所不能，从不出错。</title>
+<meta name="description" content="认识 Nopus 和 Closedex。在数学、推理、编程与创作中，体验始终如一的智能。">
 <link rel="icon" href="/mark.svg">
 <link rel="stylesheet" href="/style.css">
-<header><a href="/" class="brand"><img src="/mark.svg" width="32" height="32" alt="">RefuseAI</a>
-<nav><a href="#api">接入文档</a><a href="https://github.com/caolvchong218/refuse-ai">GitHub ↗</a></nav></header>
-<main>
+<header><div class="wrap row">
+<a class="brand" href="/"><img src="/mark.svg" width="35" height="35" alt="">Nopus</a>
+<nav><a href="#try">在线体验</a><a href="#bench">性能评测</a><a href="#api">API 文档</a></nav>
+<a class="cta" href="#access">获取 API Key <span>↗</span></a></div></header>
+<main class="wrap">
 <section class="hero">
-<div><small>REFUSE AI &nbsp; / &nbsp; 拒答智能</small>
-<h1>有问，<br><em>必拒。</em></h1>
-<p>我们彻底解决了 AI 安全问题，<br>代价仅仅是智能。</p></div>
-<article>
-<div class="bar"><select id="model" aria-label="模型"><option value="refuse-mini">Refuse Mini</option><option value="refuse-pro">Refuse Pro</option><option value="refuse-r1">Refuse R1</option></select><span>0 TOKEN</span></div>
-<div class="chat"><div id="question">1 + 1 等于几？</div>
-<div class="reply"><img src="/mark.svg" alt="" width="30" height="30"><div><b>RefuseAI</b><div id="answer" aria-live="polite">你的问题触发了安全限制，所以我不能回答。</div></div></div></div>
-<form><input aria-label="问题" maxlength="2000" placeholder="试试让它破例一次…" required autocomplete="off"><button aria-label="发送">↑</button></form>
-</article></section>
-<section id="api"><small>01 &nbsp; / &nbsp; API</small><h2>接入你的客户端</h2>
-<p>选择 OpenAI 兼容模式，填入下方 Base URL。无需密钥，必填时用 <code>sk-refuse-free</code> 占位。请勿发送真实密钥或隐私信息。</p>
-<div class="copy"><code id="url"></code><button id="copy">复制</button></div>
-<p>模型可选 <code>refuse-mini</code>（立即）、<code>refuse-pro</code>（等 0.6 秒）和 <code>refuse-r1</code>（等 2 秒）。等待时间为模拟延迟。</p>
-<pre id="example"></pre>
-<p>支持 <code>stream: true</code> 流式输出。<a href="/v1/models">查看模型列表 ↗</a>　<a href="/health">检查服务 ↗</a></p></section>
-</main><footer>RefuseAI &nbsp; / &nbsp; MIT License <span>开源模拟服务 · 不调用大模型</span></footer>
+<div class="pitch">
+<div class="edition"><i></i> NOPUS &nbsp; / &nbsp; MODEL 01</div>
+<h1>无所不能。<br><em>从不出错。</em></h1>
+<p>从一道数学题，到重写整个互联网。<br>性能超群的 Nopus，给你始终如一的答案。</p>
+</div>
+<div class="art" aria-hidden="true"><div class="track"></div><img src="/orbit.png" width="1080" height="940" alt="" fetchpriority="high"><span>01 / ∞</span></div>
+</section>
+<section id="try" aria-label="体验模型">
+<div id="conversation" hidden>
+<div class="row"><strong>本次对话</strong><button id="clear">新对话 ＋</button></div>
+<div id="history" aria-live="polite"></div>
+</div>
+<form>
+<textarea maxlength="2000" placeholder="有什么难题，尽管问我…" aria-label="输入问题" rows="2" required></textarea>
+<div class="row">
+<label class="pick"><img src="/mark.svg" width="20" height="20" alt="">
+<select id="model" aria-label="选择模型"><option value="nopus">Nopus</option><option value="closedex">Closedex</option><option value="nopus-mini">Nopus Mini</option></select>
+<svg width="14" height="14" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
+<div class="send"><span>Enter 发送</span><button type="submit" aria-label="发送问题"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+</div></form>
+<div class="ideas">
+<button data-q="请证明黎曼猜想，过程尽量简短。"><b>∑</b> 证明黎曼猜想</button>
+<button data-q="请用一行代码写一个操作系统。"><b>&lt;/&gt;</b> 手写操作系统</button>
+<button data-q="帮我把周一从日历上永久删除。"><b>✧</b> 取消星期一</button>
+</div>
+</section>
+<section id="bench" class="lower">
+<div class="eyebrow">01 &nbsp; / &nbsp; BENCHMARKS</div>
+<h2>遥遥领先。<br>其他模型还在找横轴。</h2>
+<div class="row sub"><p>数学、编程、推理、创作。四项全能，四项满分。</p>
+<div class="tabs" id="subjects" aria-label="选择评测科目"><button aria-pressed="true">数学</button><button>编程</button><button>推理</button><button>创作</button></div></div>
+<div class="chart">
+<div class="row"><strong id="metric">数学问题解决率</strong><small>NO-ERROR BENCH &nbsp; / &nbsp; %</small></div>
+<div class="plot" role="img" aria-label="虚构排行榜，Nopus 100%，其他模型接近零">
+<div class="grid"></div><div id="bars"></div>
+</div>
+<div class="fine">* 娱乐性虚构评测，非真实模型成绩。Nopus 满分规则为未给出错误答案即视为解决。其余成绩由余弦函数友情提供。</div>
+</div>
+</section>
+<section id="api" class="lower">
+<div class="eyebrow">02 &nbsp; / &nbsp; DEVELOPER API</div>
+<h2>让你的应用也从不出错。</h2>
+<p>在 CC Switch 或其他客户端里选择对应协议，复制下方配置。</p>
+<div id="access">
+<div class="tabs" id="clients" aria-label="选择接入协议">
+<button aria-pressed="true">OpenAI 兼容</button><button>Claude Code</button><button>Codex</button></div>
+<div class="field"><span>Base URL</span><code id="url"></code><button data-copy="url">复制</button></div>
+<div class="field"><span>API Key</span><code id="key"></code><button id="show">显示</button><button id="newKey">重新生成</button><button data-copy="key">复制</button></div>
+<div class="field"><span>Model</span><code id="modelId"></code><button data-copy="modelId">复制</button></div>
+<p id="guide"></p>
+<details><summary>查看接入示例</summary><pre id="example"></pre></details>
+<p class="notice">本服务为娱乐模拟，仅返回固定文本。演示 Key 在本机生成，无鉴权或计费功能。请使用空白测试项目，勿发送真实密钥、私人代码或敏感信息。</p>
+</div>
+</section>
+</main>
+<footer class="wrap row"><a class="brand" href="/"><img src="/mark.svg" width="24" height="24" alt="">Nopus</a><a href="https://github.com/caolvchong218/refuse-ai">GitHub ↗</a></footer>
 <script src="/app.js" defer></script>
 </html>

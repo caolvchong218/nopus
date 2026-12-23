@@ -14,7 +14,7 @@ function post(data, bindings = env) {
 
 test("model catalog and cross-origin preflight", async () => {
   const result = await worker.fetch(new Request(url + "models"), env);
-  assert.deepEqual((await result.json()).data.map(m => m.id), ["refuse-mini","refuse-pro","refuse-r1"]);
+  assert.deepEqual((await result.json()).data.map(m => m.id), ["nopus","closedex","nopus-mini"]);
   const options = await worker.fetch(new Request(url+"chat/completions",{method:"OPTIONS"}), env);
   assert.equal(options.status, 204);
   assert.equal(options.headers.get("Access-Control-Allow-Origin"), "*");
@@ -44,4 +44,33 @@ test("rate limit before parsing", async () => {
   const res = await post("bad",{LIMITER:{limit:async()=>({success:false})}});
   assert.equal(res.status,429);
   assert.equal(res.headers.get("Retry-After"),"60");
+});
+
+for (const endpoint of ["messages", "responses"]) {
+  test(endpoint + " text and named SSE", async () => {
+    for (const stream of [false,true]) {
+      const data = endpoint === "messages" ? {messages} : {input:"1+1?"};
+      const res = await worker.fetch(new Request(url + endpoint, {
+        method: "POST", body: JSON.stringify({...data, model:"nopus-mini", stream}),
+      }), env);
+      assert.equal(res.status,200);
+      if (!stream) {
+        const body = await res.json();
+        assert.equal((body.output?.[0] ?? body).content[0].text,answer);
+      } else {
+        const events = (await res.text()).trim().split("\n\n").map(frame => {
+          const [name,data] = frame.split("\n");
+          const value = JSON.parse(data.slice(6));
+          assert.equal(name,"event: " + value.type);
+          return value;
+        });
+        assert.equal(events.at(-1).type, endpoint === "messages" ? "message_stop" : "response.completed");
+        assert.equal(events.map(e => typeof e.delta === "string" ? e.delta : e.delta?.text).join(""),answer);
+      }
+    }
+  });
+}
+test("legacy names still work", async () => {
+  const res = await post({model:"refuse-mini",messages});
+  assert.equal((await res.json()).model,"refuse-mini");
 });
