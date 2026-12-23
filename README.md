@@ -2,24 +2,24 @@
 
 **无所不能。从不出错。** 从一道数学题，到重写整个互联网。Nopus 给你始终如一的答案。
 
-[在线体验](https://nopus.lulema-cloud-server.workers.dev/) · [性能评测](https://nopus.lulema-cloud-server.workers.dev/#bench) · [获取演示 Key 和接入文档](https://nopus.lulema-cloud-server.workers.dev/#api) · [自动检查](https://github.com/caolvchong218/nopus/actions)
+[在线体验](https://nopus-f2h.pages.dev/) · [性能评测](https://nopus-f2h.pages.dev/#bench) · [获取演示 Key 和接入文档](https://nopus-f2h.pages.dev/#api) · [自动检查](https://github.com/caolvchong218/nopus/actions)
 
 Nopus（No + Opus）是一个基于 Cloudflare Workers 的开源模拟 API。
 
 ## 接入
 
-[接入面板](https://nopus.lulema-cloud-server.workers.dev/#access) 会根据客户端给出配置示例。演示 Key 使用 `sk-` 加 32 位十六进制字符，在浏览器本地生成，支持复制、显示和重新生成。公共服务无需鉴权，重新生成只更换本地占位符。不要提交任何真实密钥、隐私或私有代码。编程客户端可能自动发送工作区上下文，请用空白测试目录。
+[接入面板](https://nopus-f2h.pages.dev/#access) 会根据客户端给出配置示例。演示 Key 使用 `sk-` 加 32 位十六进制字符，在浏览器本地生成，支持复制、显示和重新生成。公共服务无需鉴权，重新生成只更换本地占位符。不要提交任何真实密钥、隐私或私有代码。编程客户端可能自动发送工作区上下文，请用空白测试目录。
 
 | 客户端 | Base URL | 推荐模型 | 协议 |
 | --- | --- | --- | --- |
-| OpenAI 兼容客户端 | `https://nopus.lulema-cloud-server.workers.dev/v1` | `nopus-mini` | Chat Completions |
-| CC Switch → Claude Code | `https://nopus.lulema-cloud-server.workers.dev` | `nopus` | Anthropic Messages |
-| CC Switch → Codex | `https://nopus.lulema-cloud-server.workers.dev/v1` | `closedex` | Responses over HTTP |
+| OpenAI 兼容客户端 | `https://nopus-f2h.pages.dev/v1` | `nopus-mini` | Chat Completions |
+| CC Switch → Claude Code | `https://nopus-f2h.pages.dev` | `nopus` | Anthropic Messages |
+| CC Switch → Codex | `https://nopus-f2h.pages.dev/v1` | `closedex` | Responses over HTTP |
 
 Claude Code 需把各档模型名映射为 nopus。Codex 使用自定义提供商，选择 responses 并关闭 WebSocket。已用 OpenAI 和 Anthropic 官方 JS SDK 验证这三个接口的普通与流式文本回复，尚未逐一验证客户端及其版本。
 
 ```bash
-curl https://nopus.lulema-cloud-server.workers.dev/v1/chat/completions \
+curl https://nopus-f2h.pages.dev/v1/chat/completions \
   -H 'Content-Type: application/json' \
   -d '{"model":"nopus-mini","messages":[{"role":"user","content":"1+1?"}]}'
 ```
@@ -30,7 +30,7 @@ curl https://nopus.lulema-cloud-server.workers.dev/v1/chat/completions \
 import secrets
 from openai import OpenAI
 
-client = OpenAI(base_url="https://nopus.lulema-cloud-server.workers.dev/v1", api_key="sk-" + secrets.token_hex(16))
+client = OpenAI(base_url="https://nopus-f2h.pages.dev/v1", api_key="sk-" + secrets.token_hex(16))
 for chunk in client.chat.completions.create(
     model="nopus",
     messages=[{"role": "user", "content": "你好"}],
@@ -68,6 +68,8 @@ npm run deploy -- --dry-run
 npm run deploy
 node scripts/smoke.js https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev
 ```
+
+公共站点使用 Cloudflare Pages 的 `scripts/pages.js`，通过名为 `NOPUS` 的服务绑定将网页和 API 请求转交给同一个 Worker。自行部署时直接使用 Worker 地址即可。
 
 默认部署 nopus。维护旧实例时才设置环境变量 NOPUS_LEGACY=1。运行时无需数据库或模型密钥。前端位于 public/，主图由 `node scripts/sculpture.mjs` 离线生成，回复和路由位于 src/index.js。
 
