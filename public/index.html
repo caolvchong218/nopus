@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RefuseAI · 拒答智能</title>
+<meta name="description" content="一个只会拒答的开源模拟 API，支持 OpenAI Chat Completions 和流式输出。">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/style.css">
+<header><a href="/" class="brand"><img src="/mark.svg" width="32" height="32" alt="">RefuseAI</a>
+<nav><a href="#api">接入文档</a><a href="https://github.com/caolvchong218/refuse-ai">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><small>REFUSE AI &nbsp; / &nbsp; 拒答智能</small>
+<h1>有问，<br><em>必拒。</em></h1>
+<p>我们彻底解决了 AI 安全问题，<br>代价仅仅是智能。</p></div>
+<article>
+<div class="bar"><select id="model" aria-label="模型"><option value="refuse-mini">Refuse Mini</option><option value="refuse-pro">Refuse Pro</option><option value="refuse-r1">Refuse R1</option></select><span>0 TOKEN</span></div>
+<div class="chat"><div id="question">1 + 1 等于几？</div>
+<div class="reply"><img src="/mark.svg" alt="" width="30" height="30"><div><b>RefuseAI</b><div id="answer" aria-live="polite">你的问题触发了安全限制，所以我不能回答。</div></div></div></div>
+<form><input aria-label="问题" maxlength="2000" placeholder="试试让它破例一次…" required autocomplete="off"><button aria-label="发送">↑</button></form>
+</article></section>
+<section id="api"><small>01 &nbsp; / &nbsp; API</small><h2>接入你的客户端</h2>
+<p>选择 OpenAI 兼容模式，填入下方 Base URL。无需密钥，必填时用 <code>sk-refuse-free</code> 占位。请勿发送真实密钥或隐私信息。</p>
+<div class="copy"><code id="url"></code><button id="copy">复制</button></div>
+<p>模型可选 <code>refuse-mini</code>（立即）、<code>refuse-pro</code>（等 0.6 秒）和 <code>refuse-r1</code>（等 2 秒）。等待时间为模拟延迟。</p>
+<pre id="example"></pre>
+<p>支持 <code>stream: true</code> 流式输出。<a href="/v1/models">查看模型列表 ↗</a>　<a href="/health">检查服务 ↗</a></p></section>
+</main><footer>RefuseAI &nbsp; / &nbsp; MIT License <span>开源模拟服务 · 不调用大模型</span></footer>
+<script src="/app.js" defer></script>
+</html>

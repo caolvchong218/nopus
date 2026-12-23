@@ -1,0 +1,17 @@
+*{box-sizing:border-box}body{margin:auto;padding:0 6%;max-width:1210px;background:#faf9f5;color:#22221f;font:16px/1.7 system-ui,sans-serif}
+header,nav,.brand,.bar,form,.copy,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,footer{padding:24px 0;font-size:14px}header,.hero,.bar{border-bottom:1px solid #deded7}
+a{color:inherit;text-decoration:none}a:hover,#api a,em{color:#d83621}.brand{font:bold 24px Arial;letter-spacing:-1px;gap:9px}nav{gap:28px}
+.hero{display:grid;grid-template-columns:44% 56%;align-items:center;padding:clamp(55px,8vw,115px) 0}
+small,.bar span,footer{font:600 12px/1.6 monospace;letter-spacing:1px;color:#67675f}
+h1{font-size:clamp(76px,8.6vw,112px);letter-spacing:-.075em;line-height:1.06;margin:24px 0 28px;font-weight:900}em{font-style:normal}.hero p{font-size:19px;margin:0}
+article{background:white;border:1px solid #deded7;border-radius:22px;box-shadow:0 12px 36px #3a28100a;overflow:hidden}
+.bar{padding:17px 22px}select,input,button{font:inherit;color:inherit;border:none;background:none}select,button{cursor:pointer;font-weight:600}
+.chat{padding:32px 26px;min-height:270px;overflow-wrap:anywhere}#question{margin:0 0 32px auto;background:#f2f1ec;border-radius:16px 16px 3px 16px;width:fit-content;padding:10px 18px;max-width:90%}
+.reply{display:flex;gap:12px}b{font-family:Arial}#answer{margin-top:5px}
+form,.copy{border:1px solid #deded7;padding:9px 9px 9px 16px;border-radius:15px;margin:16px}input{width:100%;min-width:0;outline:none}form:focus-within{border-color:#dc3824}
+button{background:#dc3824;color:white;border-radius:10px;min-width:42px;height:42px;font-size:24px}button:disabled{opacity:.55}
+#api{padding:62px 0;max-width:760px;margin:auto}h2{margin:10px 0;font-size:32px}#api p{color:#585852}
+.copy{margin:24px 0;background:white;overflow-wrap:anywhere}.copy button{background:#272723;font-size:14px;min-width:68px}
+pre{overflow:auto;background:#242421;color:#faf9f5;padding:22px;border-radius:14px}code,pre{font:14px/1.8 monospace}footer{border-top:1px solid #deded7;letter-spacing:0}
+@media(max-width:760px){.hero{display:block;padding:36px 0}h1{font-size:15vw;margin:14px 0}h1 br{display:none}.hero p{font-size:16px}article{margin-top:30px}.chat{padding:22px 16px;min-height:218px}nav{gap:14px;font-size:13px}.brand{font-size:20px}#api{padding:36px 0}footer{flex-wrap:wrap}.copy{gap:6px}code{font-size:13px}}
